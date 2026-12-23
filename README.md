@@ -58,9 +58,16 @@ assessment and remediation recommendations.
 
 ## Repository Structure
 
-- `02-Reconnaissance/` - Reconnaissance evidence.
-- `03-Vulnerability-Assessment/` - Detailed service assessments.
-- `final-consolidated-assessment-report.txt` - Consolidated report.
+- `02-Reconnaissance/` - Network discovery, port scanning, and service enumeration evidence.
+- `03-Vulnerability-Assessment/` - Individual service assessments, technical evidence, identified risks, and remediation recommendations.
+- `final-consolidated-assessment-report.txt` - Consolidated report containing assessment findings, risk summaries, supporting evidence, and recommendations.
+
+## Project Outcome
+
+- Identified and documented multiple security misconfigurations and weaknesses across network services.
+- Evaluated exposed services and their potential security impact.
+- Prepared remediation recommendations based on the assessment findings.
+- Organized technical evidence into a consolidated vulnerability assessment report.
 
 ## Testing Limitations
 
