@@ -84,3 +84,9 @@ assessment and remediation recommendations.
 
 For educational purposes and authorized security testing
 in a controlled environment only.
+
+## References
+
+- [Nmap Official Documentation](https://nmap.org/book/man.html)
+- [Nikto Official GitHub Repository](https://github.com/sullo/nikto)
+- [Metasploitable 2 Documentation - Rapid7](https://docs.rapid7.com/metasploit/metasploitable-2/)
