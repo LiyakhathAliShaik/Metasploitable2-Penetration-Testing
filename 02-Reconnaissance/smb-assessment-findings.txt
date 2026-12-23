@@ -1,0 +1,39 @@
+SMB SECURITY ASSESSMENT
+
+Target: 192.168.73.128
+Ports: 139, 445
+Service: Samba 3.0.20-Debian
+
+CONFIRMED OBSERVATIONS
+
+1. Nmap identified Samba services on ports 139 and 445.
+2. Anonymous SMB login was successful without a password.
+3. Five shares were identified:
+   - ADMIN$
+   - IPC$
+   - opt
+   - print$
+   - tmp
+4. Anonymous access to the tmp share was successful.
+5. Directory listing of tmp was successful.
+6. Several files and directories were visible to the anonymous user.
+7. Nmap reported anonymous READ/WRITE access for IPC$ and tmp.
+
+ASSESSMENT CONCLUSION
+
+Anonymous SMB access and directory listing are confirmed.
+Nmap reported READ/WRITE permissions for IPC$ and tmp.
+Actual file creation or modification was not tested.
+
+RECOMMENDATIONS
+
+- Disable anonymous SMB access unless explicitly required.
+- Restrict share permissions to authorized users.
+- Review Samba configuration and access-control rules.
+- Upgrade unsupported Samba versions.
+- Restrict SMB ports to trusted networks.
+
+TESTING LIMITATIONS
+
+No files were uploaded, modified or deleted.
+No exploit or unauthorized command execution was attempted.

@@ -1,0 +1,24 @@
+HTTP TRACE Method Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+
+Verification:
+1. Sent an HTTP TRACE request using curl.
+2. Server returned HTTP 200 OK.
+3. Response Content-Type was message/http.
+4. Server reflected the original request headers.
+5. Confirmed that the test header X-Test: trace-check
+   appeared in the response.
+
+Security Impact:
+The TRACE method can contribute to Cross-Site Tracing (XST)
+risks under certain conditions.
+
+Recommendation:
+Disable the TRACE method unless it is explicitly required.
+Review the web server configuration.
+
+Assessment Status: Confirmed

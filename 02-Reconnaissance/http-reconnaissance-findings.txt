@@ -1,0 +1,62 @@
+HTTP AND WEB APPLICATION SECURITY ASSESSMENT
+
+Target: 192.168.73.128
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+PHP Version: 5.2.4-2ubuntu5.10
+
+CONFIRMED FINDINGS
+
+1. Software Version Disclosure
+   Apache and PHP versions are disclosed through HTTP response
+   headers.
+
+2. Directory Listing
+   The /doc/ directory exposes an Apache directory index.
+   Directory names are visible without authentication.
+
+3. HTTP TRACE
+   TRACE returned HTTP 200 and reflected the test request headers.
+
+4. Missing Security Headers
+   X-Frame-Options and X-Content-Type-Options were absent
+   in the inspected HTTP response.
+
+5. PHP Information Disclosure
+   /phpinfo.php returned a publicly accessible PHP information page.
+
+6. phpMyAdmin Exposure
+   /phpMyAdmin/ returned HTTP 200 and displayed the login interface.
+   Unauthenticated database access was not verified.
+
+7. WebDAV Metadata Exposure
+   /dav/ advertised WebDAV methods and returned HTTP 207
+   Multi-Status to a PROPFIND request.
+   Resource properties were retrieved without authentication.
+   File upload and deletion were not tested.
+
+ADDITIONAL SCANNER OBSERVATIONS
+
+Nikto also identified:
+- Directory indexing under /test/ and /icons/.
+- Apache MultiViews enabled.
+- An exposed phpMyAdmin changelog and documentation.
+- A possible backup/configuration filename requiring
+  independent verification.
+
+These scanner observations are not all independently confirmed.
+
+RECOMMENDATIONS
+
+- Upgrade unsupported Apache and PHP versions.
+- Disable unnecessary directory indexing and TRACE.
+- Remove or restrict phpinfo.php.
+- Restrict phpMyAdmin to authorized administrators.
+- Configure appropriate browser security headers.
+- Restrict WebDAV methods and access.
+- Review unnecessary default files and applications.
+
+TESTING LIMITATIONS
+
+No authentication bypass, file upload, file deletion,
+or exploitation was performed.

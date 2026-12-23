@@ -1,0 +1,22 @@
+Apache Directory Listing Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/doc/
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+
+Verification:
+1. Accessed /doc/ using curl.
+2. Server returned an Apache directory index.
+3. Confirmed the title "Index of /doc".
+4. Multiple directory names were visible without authentication.
+
+Security Impact:
+Unauthenticated users can browse directory contents and discover
+information about files, folders, and installed software.
+
+Recommendation:
+Disable directory indexing where it is not required.
+Restrict access to sensitive directories.
+
+Assessment Status: Confirmed

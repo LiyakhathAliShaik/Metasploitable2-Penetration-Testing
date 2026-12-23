@@ -1,0 +1,13 @@
+FTP Security Assessment
+Target: 192.168.73.128
+Port: 21
+Service: vsftpd 2.3.4
+
+Findings:
+1. Anonymous FTP authentication was successful.
+2. No password was required for anonymous login.
+3. FTP directory listing completed successfully.
+4. No files or directories were displayed in the listing.
+
+Conclusion:
+Anonymous FTP access is enabled. Although no files were displayed during this test, anonymous access should be disabled unless explicitly required.

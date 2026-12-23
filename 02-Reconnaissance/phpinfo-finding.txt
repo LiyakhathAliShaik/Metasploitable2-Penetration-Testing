@@ -1,0 +1,23 @@
+PHP Information Disclosure Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/phpinfo.php
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+PHP Version: 5.2.4-2ubuntu5.10
+
+Verification:
+1. HTTP HEAD request returned 200 OK.
+2. The X-Powered-By header disclosed the PHP version.
+3. Retrieved the page using curl.
+4. Confirmed the HTML title contains phpinfo().
+
+Security Impact:
+The publicly accessible PHP information page may expose
+server configuration and environment details.
+
+Recommendation:
+Remove or restrict public access to phpinfo.php.
+Use supported versions of Apache and PHP.
+
+Assessment Status: Confirmed

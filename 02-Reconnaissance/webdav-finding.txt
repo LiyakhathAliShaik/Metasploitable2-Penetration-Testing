@@ -1,0 +1,28 @@
+WebDAV Security Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/dav/
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+
+Verification:
+1. Sent an OPTIONS request to /dav/.
+2. Server advertised WebDAV Class 1 and Class 2 support.
+3. DELETE, PROPFIND, COPY, MOVE, LOCK and UNLOCK
+   appeared in the Allow response header.
+4. Sent a PROPFIND request with Depth: 1.
+5. Server returned HTTP 207 Multi-Status.
+6. Retrieved directory resource properties without authentication.
+
+Security Impact:
+Unauthenticated WebDAV access may expose resource metadata.
+Advertised write-related methods require further authorization
+testing to determine their actual security impact.
+
+Recommendation:
+Restrict WebDAV access to authorized users.
+Disable unnecessary HTTP methods.
+Review authentication and write permissions.
+
+Assessment Status: Confirmed
+Note: File upload and deletion were not tested.

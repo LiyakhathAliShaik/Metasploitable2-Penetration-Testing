@@ -1,0 +1,19 @@
+SMB Security Assessment
+Target: 192.168.73.128
+Ports: 139, 445
+Service: Samba 3.0.20-Debian
+
+Findings:
+1. Anonymous SMB login was successful without a password.
+2. Five shares were identified: print$, tmp, opt, IPC$, and ADMIN$.
+3. Anonymous access to the tmp share was successful.
+4. Directory listing of the tmp share was successful.
+5. Several files and directories were visible to the anonymous user.
+
+Conclusion:
+The SMB server exposes shared resources to unauthenticated users.
+Anonymous access should be restricted according to the organization's
+sharing requirements.
+
+Note:
+Anonymous write access was not independently tested.

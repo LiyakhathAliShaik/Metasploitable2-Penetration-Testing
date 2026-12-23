@@ -1,0 +1,24 @@
+Software Version Disclosure Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/
+Port: 80
+
+Verification:
+1. Sent an HTTP HEAD request using curl.
+2. Server returned HTTP 200 OK.
+3. Server header disclosed Apache/2.2.8 (Ubuntu) DAV/2.
+4. X-Powered-By header disclosed PHP/5.2.4-2ubuntu5.10.
+
+Security Impact:
+Disclosing software versions helps attackers identify the
+technologies in use and research potentially applicable
+vulnerabilities.
+
+Recommendation:
+Use supported software versions.
+Review and minimize unnecessary server information disclosure.
+Apply security updates.
+
+Assessment Status: Confirmed
+Note: Version disclosure alone does not establish exploitability.

@@ -1,0 +1,23 @@
+HTTP Security Headers Assessment
+
+Target: 192.168.73.128
+URL: http://192.168.73.128/
+Port: 80
+Web Server: Apache 2.2.8 (Ubuntu)
+
+Verification:
+1. Sent an HTTP HEAD request using curl.
+2. Server returned HTTP 200 OK.
+3. X-Frame-Options header was absent.
+4. X-Content-Type-Options header was absent.
+
+Security Impact:
+Missing X-Frame-Options may increase clickjacking risk.
+Missing X-Content-Type-Options may allow browser MIME sniffing.
+
+Recommendation:
+Configure X-Frame-Options or an appropriate
+Content-Security-Policy frame-ancestors directive.
+Configure X-Content-Type-Options: nosniff.
+
+Assessment Status: Confirmed

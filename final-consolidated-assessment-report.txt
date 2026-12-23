@@ -1,0 +1,338 @@
+METASPLOITABLE 2 PENETRATION TESTING
+FINAL CONSOLIDATED SECURITY ASSESSMENT REPORT
+================================================
+
+1. PROJECT OVERVIEW
+-------------------
+Project: Metasploitable 2 Penetration Testing
+Assessment Platform: Kali Linux
+Target Platform: Metasploitable 2
+Target IP: 192.168.73.128
+Kali IP: 192.168.73.129
+Virtualization: VMware Workstation
+Network: Isolated Host-only Lab
+
+Tools:
+- Nmap
+- Netcat
+- Curl
+- OpenSSL
+- Metasploit Framework (assessment environment)
+- Linux command-line utilities
+
+2. ASSESSMENT OBJECTIVES
+------------------------
+- Identify exposed network services.
+- Enumerate service versions and configurations.
+- Identify insecure configurations and unnecessary exposure.
+- Review authentication and access-control settings.
+- Document potential security risks.
+- Recommend remediation measures.
+- Preserve evidence without making unauthorized changes.
+
+3. SERVICE ASSESSMENT SUMMARY
+-----------------------------
+
+Service                 Port(s)       Confirmed observations
+----------------------------------------------------------------
+SSH                     22            Legacy algorithms; root login
+                                      permitted in configuration.
+
+FTP / vsftpd            21            Version string 2.3.4 identified;
+                                      backdoor status inconclusive.
+
+FTP / ProFTPD           2121          Version disclosure; anonymous
+                                      login rejected; AllowOverwrite on.
+
+Telnet                  23            Unencrypted remote-access
+                                      service exposed.
+
+SMTP / Postfix          25            Expired certificate and TLS 1.0.
+
+DNS / BIND              53 TCP/UDP    Version disclosure; recursion
+                                      appears enabled.
+
+RPC / NFS               111, 2049     RPC services enumerated; root
+                                      filesystem exported with rw
+                                      and no_root_squash.
+
+R-services              512-514       Wildcard trust entries and
+                                      broad TCP Wrappers allow rule.
+
+Java RMI                1099          Root-level registry exposed.
+
+Bindshell               1524          Root Bash shell configured
+                                      through inetd.
+
+MySQL                   3306          Empty local root password;
+                                      root host pattern is '%'.
+
+PostgreSQL              5432          Broad network rules, MD5
+                                      authentication, SSL disabled.
+
+VNC                     5900          Legacy protocol and root-level
+                                      server process.
+
+X11                     6000          Service listening on all
+                                      IPv4 interfaces.
+
+UnrealIRCd              6667, 6697    Version disclosure and
+                                      root-level execution.
+
+AJP13                   8009          AJP connector exposed.
+
+Tomcat                  8180          Public sample applications,
+                                      version disclosure and
+                                      WebDAV directory listing.
+
+HTTP / Apache            80            Version disclosure, directory
+                                      listing, TRACE, phpinfo,
+                                      phpMyAdmin and WebDAV exposure.
+
+SMB / Samba              139, 445      Anonymous login and share
+                                      listing; Nmap reported
+                                      READ/WRITE permissions.
+
+4. PRIORITY FINDINGS
+--------------------
+
+Risk-rating note:
+The following priorities are preliminary qualitative assessment
+ratings based on observed exposure and configuration. They are
+not formal CVSS scores or proof of successful exploitation.
+
+A. CRITICAL PRIORITY
+
+1. Bindshell - TCP 1524
+   An inetd entry configures an interactive Bash shell running
+   as root. Nmap identified the service as a Metasploitable root
+   shell. No remote connection or command execution was performed.
+
+2. NFS - TCP 2049
+   The root filesystem is exported to all client hosts with
+   read/write access and no_root_squash. This creates a serious
+   risk of unauthorized filesystem access and privilege abuse.
+   No mount or file modification was performed.
+
+B. HIGH PRIORITY
+
+3. R-services - TCP 512, 513, 514
+   Wildcard trust entries were found in /etc/hosts.equiv and
+   /root/.rhosts. TCP Wrappers contains an ALL: ALL allow rule.
+   Passwordless access was not tested.
+
+4. MySQL - TCP 3306
+   MySQL listens on all IPv4 interfaces. The root account has
+   an empty password field and host pattern '%'. Local root
+   authentication succeeded without a password prompt.
+   Remote root authentication was not demonstrated.
+
+5. PostgreSQL - TCP 5432
+   PostgreSQL listens on all interfaces. Broad IPv4 and IPv6
+   host rules were found. MD5 password authentication is used
+   and SSL is disabled. Remote authentication was not verified.
+
+6. Java RMI - TCP 1099
+   GNU Classpath RMI registry runs as root and listens on all
+   IPv4 interfaces. The installed Java runtime is obsolete.
+   No remote object methods were invoked.
+
+7. UnrealIRCd - TCP 6667 and 6697
+   UnrealIRCd 3.2.8.1 was identified and the process runs as root.
+   TLS was not demonstrated on port 6697. CVE-2010-2075
+   backdoor presence in this executable remains unconfirmed.
+
+C. MEDIUM / ADDITIONAL PRIORITY
+
+8. SSH - TCP 22
+   OpenSSH 4.7p1 offers legacy cryptographic algorithms.
+   PermitRootLogin is set to yes. Root authentication was
+   not completed or verified.
+
+9. Telnet - TCP 23
+   The unencrypted Telnet protocol is exposed. No credentials
+   were entered or captured.
+
+10. SMTP - TCP 25
+    Postfix advertises SMTP extensions. The tested TLS
+    configuration negotiated TLS 1.0 and presented an expired
+    self-signed certificate. Open relay was not confirmed.
+
+11. VNC - TCP 5900
+    TightVNC 1.2.9 uses VNC protocol 3.3 and runs as root.
+    Authentication is enabled. No login was attempted.
+
+12. X11 - TCP 6000
+    Xtightvnc was found listening on all IPv4 interfaces.
+    Nmap received an access-denied response.
+
+13. AJP13 - TCP 8009
+    Tomcat AJP/1.3 connector is configured and reachable.
+    No AJP exploitation was performed.
+
+14. Tomcat - TCP 8180
+    Apache Tomcat 5.5 default page exposes version information.
+    JSP and Servlet examples are publicly accessible.
+    WebDAV directory listing is enabled.
+    Manager endpoints returned HTTP 401.
+    Admin login page was accessible, but authentication bypass
+    was not established.
+
+15. DNS - TCP/UDP 53
+    BIND 9.4.2 was identified. Nmap indicated recursion may
+    be enabled. Recursive access by untrusted clients was
+    not independently confirmed.
+
+D. ADDITIONAL FTP ASSESSMENTS
+
+16. ProFTPD - TCP 2121
+    ProFTPD 1.3.1 was identified and its version was disclosed.
+    Anonymous login was rejected with FTP response 530.
+    The anonymous configuration example was commented out.
+    AllowOverwrite was set to on in the inspected configuration.
+    No upload or file modification was attempted.
+
+17. vsftpd - TCP 21
+    The executable reported version 2.3.4 and was configured
+    for inetd/xinetd operation. Anonymous FTP login succeeded
+    with no password required, and directory listing was
+    completed. No files or directories were displayed.
+    The package database reported the package as not installed.
+    Port 6200 was closed during the initial check.
+    CVE-2011-2523 backdoor presence remains inconclusive.
+    No backdoor trigger or exploit was attempted.
+
+E. RPC ENUMERATION EVIDENCE
+
+18. RPC - TCP/UDP 111
+    Nmap rpcinfo enumeration identified rpcbind, NFS, mountd,
+    nlockmgr and status RPC programs.
+    NFS versions 2, 3 and 4 were registered on port 2049.
+    This evidence supports the NFS assessment and is not
+    classified as a separate confirmed exploitable vulnerability.
+
+F. HTTP AND WEB APPLICATION FINDINGS
+
+19. Apache / HTTP - TCP 80
+    Apache 2.2.8 and PHP 5.2.4 versions were disclosed.
+    Directory listing was observed under /doc/.
+    HTTP TRACE returned HTTP 200 and reflected test headers.
+    X-Frame-Options and X-Content-Type-Options were absent
+    in the inspected response.
+    Public phpinfo.php and the phpMyAdmin login interface
+    were accessible. Unauthenticated database access was
+    not established.
+    WebDAV PROPFIND returned HTTP 207 and exposed resource
+    properties. File upload and deletion were not tested.
+    Additional Nikto observations require independent
+    verification before being treated as confirmed findings.
+
+G. SMB FINDINGS
+
+20. Samba - TCP 139 and 445
+    Samba 3.0.20-Debian was identified. Anonymous SMB login
+    succeeded and share enumeration was performed.
+    Anonymous access to the tmp share and directory listing
+    were confirmed. Nmap reported READ/WRITE permissions
+    for IPC$ and tmp; actual file creation or modification
+    was not tested.
+
+5. GENERAL SECURITY RECOMMENDATIONS
+-----------------------------------
+- Upgrade unsupported operating systems and software.
+- Disable unnecessary network services.
+- Restrict administrative services to trusted networks.
+- Apply least-privilege principles to service accounts.
+- Remove wildcard trust configurations.
+- Secure NFS exports and enable root_squash.
+- Require strong database authentication.
+- Restrict database access through host rules and firewalls.
+- Replace Telnet and FTP with secure alternatives where possible.
+- Disable obsolete cryptographic protocols and algorithms.
+- Configure valid TLS certificates and supported TLS versions.
+- Remove unnecessary default and example web applications.
+- Disable directory listing and unused WebDAV functionality.
+- Review FTP overwrite permissions.
+- Disable anonymous FTP access unless explicitly required.
+- Restrict SMB shares and disable anonymous SMB access.
+- Restrict HTTP administration interfaces and WebDAV access.
+- Remove public phpinfo pages and unnecessary directory listings.
+- Verify the integrity and provenance of suspicious executables.
+- Monitor exposed services and review security logs.
+
+6. TESTING METHODOLOGY
+----------------------
+- Network discovery and port scanning.
+- Service and version detection.
+- RPC and service-specific enumeration.
+- Target-side configuration inspection.
+- Authentication configuration review.
+- HTTP endpoint and response inspection.
+- SMB anonymous authentication and share enumeration.
+- FTP anonymous authentication and directory listing checks.
+- Safe protocol and connectivity checks.
+- Evidence collection and report preparation.
+
+7. TESTING LIMITATIONS
+----------------------
+- No destructive testing was performed.
+- No password brute-force attacks were performed.
+- No unauthorized credentials were used.
+- No database records were modified.
+- No files were created, modified or deleted on the target.
+- No authentication bypass was confirmed.
+- No exploit or backdoor trigger was executed.
+- No system configuration was changed.
+- Potential vulnerabilities were not automatically treated
+  as confirmed exploitable CVEs.
+- Remote authentication was not demonstrated for several
+  services where only configuration evidence was available.
+- vsftpd backdoor presence remains unconfirmed.
+- SMB write permissions were reported by Nmap but actual
+  file modification was not tested.
+- HTTP WebDAV upload and deletion were not tested.
+- Anonymous phpMyAdmin database access was not established.
+- RPC enumeration did not establish a separate RPC exploit.
+
+8. PROJECT CONCLUSION
+---------------------
+The assessment identified multiple exposed legacy services
+and insecure configurations on the Metasploitable 2 target.
+
+The most significant observations include the root-level
+bindshell configuration, broadly accessible NFS root export,
+wildcard R-services trust configuration, insecure database
+account settings, and root-level network services.
+
+FTP assessments identified anonymous access on vsftpd port 21
+and anonymous login rejection on ProFTPD port 2121. The
+vsftpd CVE-2011-2523 backdoor status remains inconclusive.
+
+HTTP testing identified legacy software disclosure, exposed
+web resources, directory listing, TRACE and WebDAV metadata
+exposure. SMB testing confirmed anonymous login and share
+enumeration. Reported SMB write permissions were not
+independently tested.
+
+RPC enumeration provided supporting evidence for the
+NFS assessment.
+
+The assessment focused on service enumeration, configuration
+verification, risk identification and documentation.
+Successful exploitation was not required to establish the
+documented configuration weaknesses.
+
+The findings provide a basis for remediation and further
+controlled security validation in the isolated lab.
+
+9. SUPPORTING EVIDENCE
+----------------------
+Individual service reports and Nmap output files are stored in:
+
+03-Vulnerability-Assessment/
+
+This directory contains detailed assessment findings,
+service scan outputs, RPC enumeration results and supporting
+verification evidence.
+
+END OF REPORT
