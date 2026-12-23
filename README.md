@@ -60,14 +60,25 @@ assessment and remediation recommendations.
 
 - `02-Reconnaissance/` - Network discovery, port scanning, and service enumeration evidence.
 - `03-Vulnerability-Assessment/` - Individual service assessments, technical evidence, identified risks, and remediation recommendations.
+- `04-Screenshots/` - Screenshots documenting reconnaissance, service enumeration, Nikto scan results, and final assessment findings.
 - `final-consolidated-assessment-report.txt` - Consolidated report containing assessment findings, risk summaries, supporting evidence, and recommendations.
 
 ## Project Outcome
 
-- Identified and documented multiple security misconfigurations and weaknesses across network services.
-- Evaluated exposed services and their potential security impact.
-- Prepared remediation recommendations based on the assessment findings.
-- Organized technical evidence into a consolidated vulnerability assessment report.
+- Completed reconnaissance and security assessment of an intentionally vulnerable Linux environment.
+- Identified and documented security weaknesses across multiple network services.
+- Evaluated security risks based on observed configurations and service exposure.
+- Prepared technical evidence and remediation recommendations.
+- Published the assessment report and supporting screenshots in a structured GitHub repository.
+## Skills Demonstrated
+
+- Network reconnaissance and port scanning using Nmap.
+- Service and version enumeration.
+- Vulnerability identification and security assessment.
+- Linux command-line operations using Kali Linux.
+- FTP, SMB, HTTP, WebDAV, and database security assessment.
+- Security evidence collection and technical documentation.
+- Risk analysis and remediation recommendations.
 
 ## Testing Limitations
 
